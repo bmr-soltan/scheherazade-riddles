@@ -4386,10 +4386,10 @@ window.SR = window.SR || {};
   }
 
   function adsAllowed() {
-    if (location.protocol === 'file:') return false;
-    var host = location.hostname;
-    if (!host || host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0') return false;
-    return true;
+    /* the CrazyGames SDK only serves ads on their own domains; anywhere else
+       a midgame request can hang, so it is skipped entirely */
+    var host = location.hostname || '';
+    return /(^|\.)crazygames\.com$/.test(host);
   }
 
   function maybeAd(next, fn) {
